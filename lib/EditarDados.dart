@@ -46,6 +46,8 @@ class _EditarStatefulState extends State<Editar> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Atualize seu dados'),
+        backgroundColor: Colors.green,
+        foregroundColor: Colors.white,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),

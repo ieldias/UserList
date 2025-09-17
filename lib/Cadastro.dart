@@ -45,6 +45,8 @@ class _CadastroStatefulState extends State<Cadastro> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Cadastro'),
+        backgroundColor: Colors.green,
+        foregroundColor: Colors.white,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),

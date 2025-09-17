@@ -1,7 +1,23 @@
 import 'package:flutter/material.dart';
 
 class ListaUsuario extends StatelessWidget {
-  // Lista fixa de usuários (sem banco de dados)
+
+  void _irParaEditarTela(BuildContext context) {
+    Navigator.pushNamed(
+      context,
+      '/editar',
+      arguments: 'SSK',
+    );
+  }
+
+  void _irParaSegundaTela(BuildContext context) {
+    Navigator.pushNamed(
+      context,
+      '/cadastro',
+      arguments: 'SSK',
+    );
+  }
+
   final List<String> usuarios = [
     'Caique',
     'Ielson',
@@ -18,14 +34,12 @@ class ListaUsuario extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Lista de usuários'),
+        backgroundColor: Colors.green,
+        foregroundColor: Colors.white,
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
-            onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Adicionar usuário (não implementado)')),
-              );
-            },
+            onPressed: () => _irParaSegundaTela(context),
           ),
         ],
       ),
@@ -43,11 +57,7 @@ class ListaUsuario extends StatelessWidget {
               children: [
                 IconButton(
                   icon: const Icon(Icons.edit, color: Colors.blue),
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('Editar ${usuarios[index]} (Em construção)')),
-                    );
-                  },
+                  onPressed: () => _irParaEditarTela(context),
                 ),
                 IconButton(
                   icon: const Icon(Icons.delete, color: Colors.red),
